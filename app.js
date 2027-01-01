@@ -1,10 +1,7 @@
 import express from 'express';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import ejs from 'ejs';
 import cocktailRoutes from './routes/cocktails.js';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 
@@ -15,12 +12,12 @@ const app = express();
 // miss it entirely, since Express's default lookup happens at render time.
 app.engine('ejs', ejs.renderFile);
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(process.cwd(), 'views'));
 
 // Static assets (css). In production (Netlify) these are served
 // directly by the CDN from the publish directory - this middleware
 // only matters when running the app locally via `node server.js`.
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(process.cwd(), 'public')));
 
 // All pages live behind this router
 app.use('/', cocktailRoutes);
